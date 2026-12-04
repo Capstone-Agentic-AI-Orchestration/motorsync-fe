@@ -1,3 +1,31 @@
+import { useState, type FormEvent } from 'react';
+import { apiFetch, ApiError } from './api';
+
+interface Inquiry {
+  name: string;
+  email: string;
+  phone?: string;
+  message: string;
+}
+
+export function validateInquiry(inquiry: Inquiry): string | null {
+  const email = inquiry.email.trim();
+  const phone = inquiry.phone?.trim() ?? '';
+  const phoneDigits = Array.from(phone).filter((character) => character >= '0' && character <= '9').length;
+  if (!inquiry.name.trim() || inquiry.name.trim().length > 100) return 'Enter your name (up to 100 characters).';
+  if (email.length > 254 || !email.includes('@') || !email.slice(email.indexOf('@') + 1).includes('.') || /\\s/.test(email)) return 'Enter a valid email address.';
+  if (phone.length > 30 || (phone !== '' && (phoneDigits < 7 || Array.from(phone).some((character) => !(/[0-9+(). -]/.test(character)))))) return 'Enter a valid phone number or leave it blank.';
+  if (!inquiry.message.trim() || inquiry.message.trim().length > 5000) return 'Enter a message (up to 5,000 characters).';
+  return null;
+}
+
+export async function submitInquiry(inquiry: Inquiry): Promise<{ message: string }> {
+  return apiFetch<{ message: string }>('/inquiries', {
+    method: 'POST',
+    body: JSON.stringify({ ...inquiry, phone: inquiry.phone?.trim() || undefined }),
+  });
+}
+
 const navigation = [
   { label: 'Home', href: '#home' },
   { label: 'Services', href: '#services' },
@@ -12,6 +40,41 @@ export interface AppProps {
 }
 
 export function App({ title = 'MotorSync' }: AppProps) {
+  const [pending, setPending] = useState(false);
+  const [feedback, setFeedback] = useState<{ kind: 'success' | 'error'; text: string } | null>(null);
+
+  async function handleInquiry(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const inquiry: Inquiry = {
+      name: String(data.get('name') ?? ''),
+      email: String(data.get('email') ?? ''),
+      phone: String(data.get('phone') ?? ''),
+      message: String(data.get('message') ?? ''),
+    };
+    const validationError = validateInquiry(inquiry);
+    if (validationError) {
+      setFeedback({ kind: 'error', text: validationError });
+      return;
+    }
+
+    setPending(true);
+    setFeedback(null);
+    try {
+      const result = await submitInquiry(inquiry);
+      setFeedback({ kind: 'success', text: result.message });
+      form.reset();
+    } catch (error) {
+      setFeedback({
+        kind: 'error',
+        text: error instanceof ApiError ? error.message : 'We could not send your message. Please try again.',
+      });
+    } finally {
+      setPending(false);
+    }
+  }
+
   return (
     <div className="min-h-screen bg-[#101312] text-[#f5f4ef] antialiased">
       <header className="relative z-10 border-b border-white/10 bg-[#101312]">
@@ -133,7 +196,39 @@ export function App({ title = 'MotorSync' }: AppProps) {
             <p className="mt-5 text-xs leading-5 text-white/40">No shop or repair imagery was available for this build.</p>
           </div>
         </section>
-      </main>
+      <section id="contact" aria-labelledby="contact-title" className="scroll-mt-8 border-t border-white/10 bg-[#171b19]">
+            <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:px-12">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#d6ff4f]">Get in touch</p>
+              <h2 id="contact-title" className="mt-3 text-3xl font-black tracking-tight sm:text-5xl">Let’s talk about your ride.</h2>
+              <div className="mt-10 grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+                <div className="space-y-4">
+                  <article className="border border-white/10 bg-[#101312] p-6">
+                    <h3 className="font-bold">Visit MotorSync</h3>
+                    <p className="mt-2 text-sm leading-6 text-white/55">Shop address not provided. Please call for the location.</p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=MotorSync" target="_blank" rel="noreferrer" className="mt-5 inline-flex min-h-11 items-center rounded-sm border border-white/25 px-4 text-xs font-bold uppercase tracking-[0.1em] transition-colors hover:border-[#d6ff4f] hover:text-[#d6ff4f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d6ff4f] motion-reduce:transition-none">Search MotorSync on Maps ↗</a>
+                    <p className="mt-3 text-xs text-white/40">A precise map pin needs the shop address.</p>
+                  </article>
+                  <article className="border border-white/10 bg-[#101312] p-6">
+                    <h3 className="text-xs font-bold uppercase tracking-[0.16em] text-[#d6ff4f]">Call or message</h3>
+                    <a href="tel:+639274730795" className="mt-3 inline-flex rounded-sm text-lg font-bold transition-colors hover:text-[#d6ff4f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d6ff4f]">0927 473 0795</a>
+                    <p className="mt-2 text-sm text-white/50">Facebook and Messenger links were not provided.</p>
+                  </article>
+                </div>
+                <form onSubmit={handleInquiry} noValidate className="border border-white/10 bg-[#101312] p-6 sm:p-8">
+                  <h3 className="text-xl font-bold">Send an inquiry</h3>
+                  <p className="mt-2 text-sm text-white/50">Fields marked required must be completed.</p>
+                  <div className="mt-7 grid gap-5 sm:grid-cols-2">
+                    <div><label htmlFor="inquiry-name" className="mb-2 block text-sm font-semibold">Name <span className="text-[#d6ff4f]">*</span></label><input id="inquiry-name" name="name" required maxLength={100} autoComplete="name" className="min-h-12 w-full rounded-sm border border-white/20 bg-[#171b19] px-4 text-base text-white transition-colors focus:border-[#d6ff4f] focus:outline-2 focus:outline-offset-2 focus:outline-[#d6ff4f]" /></div>
+                    <div><label htmlFor="inquiry-email" className="mb-2 block text-sm font-semibold">Email <span className="text-[#d6ff4f]">*</span></label><input id="inquiry-email" name="email" type="email" required maxLength={254} autoComplete="email" className="min-h-12 w-full rounded-sm border border-white/20 bg-[#171b19] px-4 text-base text-white transition-colors focus:border-[#d6ff4f] focus:outline-2 focus:outline-offset-2 focus:outline-[#d6ff4f]" /></div>
+                    <div className="sm:col-span-2"><label htmlFor="inquiry-phone" className="mb-2 block text-sm font-semibold">Phone <span className="text-xs font-normal text-white/45">(optional)</span></label><input id="inquiry-phone" name="phone" type="tel" maxLength={30} autoComplete="tel" className="min-h-12 w-full rounded-sm border border-white/20 bg-[#171b19] px-4 text-base text-white transition-colors focus:border-[#d6ff4f] focus:outline-2 focus:outline-offset-2 focus:outline-[#d6ff4f]" /></div>
+                    <div className="sm:col-span-2"><label htmlFor="inquiry-message" className="mb-2 block text-sm font-semibold">How can we help? <span className="text-[#d6ff4f]">*</span></label><textarea id="inquiry-message" name="message" required maxLength={5000} rows={5} className="w-full resize-y rounded-sm border border-white/20 bg-[#171b19] px-4 py-3 text-base text-white transition-colors focus:border-[#d6ff4f] focus:outline-2 focus:outline-offset-2 focus:outline-[#d6ff4f]" /></div>
+                  </div>
+                  {feedback && <p role="status" aria-live="polite" className={`mt-5 border-l-2 px-4 py-3 text-sm ${feedback.kind === 'success' ? 'border-[#d6ff4f] text-[#d6ff4f]' : 'border-red-400 text-red-300'}`}>{feedback.text}</p>}
+                  <button type="submit" disabled={pending} className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-sm bg-[#d6ff4f] px-6 text-sm font-extrabold uppercase tracking-[0.1em] text-[#101312] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white disabled:cursor-wait disabled:opacity-60 motion-reduce:transition-none sm:w-auto">{pending ? 'Sending…' : 'Send inquiry'}</button>
+                </form>
+              </div>
+            </div>
+          </section></main>
       <footer className="bg-[#0b0d0c]">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1fr_auto] md:items-end lg:px-12">
           <div><a href="#home" className="inline-flex items-center gap-3 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d6ff4f]"><span aria-hidden="true" className="grid size-9 place-items-center bg-[#d6ff4f] text-xs font-black text-[#101312]">M.</span><span className="font-bold tracking-[0.08em]">{title}</span></a><p className="mt-4 max-w-sm text-sm leading-6 text-white/50">Local motor shop. <a href="tel:+639274730795" className="transition-colors hover:text-[#d6ff4f] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d6ff4f]">Call 0927 473 0795</a>. Address not provided.</p></div>
