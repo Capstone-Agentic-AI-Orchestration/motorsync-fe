@@ -26,8 +26,8 @@ describe('MotorSync homepage', () => {
     const html = renderToString(<App />);
     expect(html).toContain('href="tel:+639274730795"');
     expect(html).toContain('Call MotorSync at 0927 473 0795');
-    expect(html).toContain('https://www.google.com/maps/search/?api=1&amp;query=MotorSync');
-    expect(html).toContain('target="_blank"');
+    expect(html).not.toContain('google.com/maps');
+    expect(html).not.toContain('Get Directions');
   });
 
   it('provides a consistent footer with available shop information and quick links', () => {
@@ -54,8 +54,9 @@ describe('MotorSync homepage', () => {
     expect(html).toContain('local motor shop focused on dependable service and thoughtful repairs');
     expect(html).toContain('mechanic experience, and certifications have not been provided');
     expect(html).toContain('id="gallery"');
-    expect(html).toContain('No shop or repair imagery was available for this build.');
-    expect(html).toContain('aspect-[4/3]');
+    expect(html).toContain('No workshop photos yet.');
+    expect(html).toContain('We don’t have verified shop or completed-work images to show right now.');
+    expect(html).not.toContain('Gallery photo');
   });
 
   it('renders contact details and the accessible inquiry form', () => {
@@ -70,6 +71,8 @@ describe('MotorSync homepage', () => {
     const valid = { name: 'Rider', email: 'rider@example.com', phone: '+63 927 473 0795', message: 'Please check my bike.' };
     expect(validateInquiry({ ...valid, name: ' ' })).toContain('name');
     expect(validateInquiry({ ...valid, email: 'bad-email' })).toContain('email');
+    expect(validateInquiry({ ...valid, email: 'rider @example.com' })).toContain('email');
+    expect(validateInquiry({ ...valid, email: '  rider@example.com  ' })).toBeNull();
     expect(validateInquiry({ ...valid, phone: '123' })).toContain('phone');
     expect(validateInquiry({ ...valid, message: '' })).toContain('message');
     expect(validateInquiry(valid)).toBeNull();
@@ -79,7 +82,7 @@ describe('MotorSync homepage', () => {
     const fetchSpy = jest.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
       new Response(JSON.stringify({ message: 'Thanks for your inquiry.' }), { status: 201 }),
     );
-    await expect(submitInquiry({ name: 'Rider', email: 'rider@example.com', message: 'Help please' }))
+    await expect(submitInquiry({ name: 'Rider', email: '  rider@example.com  ', message: 'Help please' }))
       .resolves.toEqual({ message: 'Thanks for your inquiry.' });
     expect(fetchSpy).toHaveBeenCalledWith(expect.stringMatching(/inquiries$/), expect.objectContaining({
       method: 'POST',
@@ -92,7 +95,7 @@ describe('MotorSync homepage', () => {
     const fetchSpy = jest.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
       new Response(JSON.stringify({ error: 'Please check your email.' }), { status: 400 }),
     );
-    await expect(submitInquiry({ name: 'Rider', email: 'bad', message: 'Hello' }))
+    await expect(submitInquiry({ name: 'Rider', email: 'rider@example.com', message: 'Hello' }))
       .rejects.toMatchObject({ status: 400, message: 'Please check your email.' });
     fetchSpy.mockRestore();
   });
