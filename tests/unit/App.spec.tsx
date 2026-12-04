@@ -22,7 +22,7 @@ describe('MotorSync homepage', () => {
     expect(html).toContain('Hours not provided.');
   });
 
-  it('keeps the available call action and removes generic directions links', () => {
+  it('uses the supplied telephone number and directions link for primary actions', () => {
     const html = renderToString(<App />);
     expect(html).toContain('href="tel:+639274730795"');
     expect(html).toContain('Call MotorSync at 0927 473 0795');
