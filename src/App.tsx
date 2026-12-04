@@ -24,7 +24,7 @@ export function App({ title = 'MotorSync' }: AppProps) {
               <a key={item.href} href={item.href} className="text-sm font-medium text-white/65 transition-colors hover:text-[#d6ff4f] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d6ff4f]">{item.label}</a>
             ))}
           </nav>
-          <a href="tel:" aria-label="Call MotorSync; phone number not provided" className="hidden rounded-sm bg-[#d6ff4f] px-5 py-3 text-xs font-extrabold uppercase tracking-[0.12em] text-[#101312] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Call Now</a>
+          <a href="tel:+639274730795" aria-label="Call MotorSync at 0927 473 0795" className="hidden rounded-sm bg-[#d6ff4f] px-5 py-3 text-xs font-extrabold uppercase tracking-[0.12em] text-[#101312] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Call Now</a>
           <details className="relative md:hidden">
             <summary aria-label="Toggle navigation menu" className="flex size-11 cursor-pointer list-none items-center justify-center rounded-sm border border-white/20 text-sm font-bold tracking-wide transition-colors hover:border-[#d6ff4f] hover:text-[#d6ff4f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d6ff4f] [&::-webkit-details-marker]:hidden">
               <span aria-hidden="true">MENU</span>
@@ -33,7 +33,7 @@ export function App({ title = 'MotorSync' }: AppProps) {
               {navigation.map((item) => (
                 <a key={item.href} href={item.href} className="rounded-sm px-4 py-3 text-sm text-white/75 transition-colors hover:bg-white/5 hover:text-[#d6ff4f] focus-visible:outline-2 focus-visible:outline-[#d6ff4f]">{item.label}</a>
               ))}
-              <a href="tel:" aria-label="Call MotorSync; phone number not provided" className="mt-1 rounded-sm bg-[#d6ff4f] px-4 py-3 text-sm font-bold text-[#101312] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Call Now</a>
+              <a href="tel:+639274730795" aria-label="Call MotorSync at 0927 473 0795" className="mt-1 rounded-sm bg-[#d6ff4f] px-4 py-3 text-sm font-bold text-[#101312] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Call Now</a>
             </nav>
           </details>
         </div>
@@ -48,10 +48,10 @@ export function App({ title = 'MotorSync' }: AppProps) {
               <h1 id="hero-title" className="max-w-3xl text-5xl font-black leading-[0.98] tracking-[-0.055em] sm:text-7xl lg:text-[5.5rem]">Your ride.<br /><span className="text-[#d6ff4f]">Our craft.</span></h1>
               <p className="mt-7 max-w-xl text-base leading-7 text-white/65 sm:text-lg sm:leading-8">{title} is your local motor shop for dependable service, thoughtful repairs, and the miles ahead.</p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                <a href="tel:" aria-label="Call MotorSync; phone number not provided" className="inline-flex min-h-14 items-center justify-center gap-3 rounded-sm bg-[#d6ff4f] px-7 text-sm font-extrabold uppercase tracking-[0.1em] text-[#101312] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Call Now <span aria-hidden="true">↗</span></a>
+                <a href="tel:+639274730795" aria-label="Call MotorSync at 0927 473 0795" className="inline-flex min-h-14 items-center justify-center gap-3 rounded-sm bg-[#d6ff4f] px-7 text-sm font-extrabold uppercase tracking-[0.1em] text-[#101312] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Call Now <span aria-hidden="true">↗</span></a>
                 <a href="https://www.google.com/maps/search/?api=1&query=MotorSync" target="_blank" rel="noreferrer" className="inline-flex min-h-14 items-center justify-center gap-3 rounded-sm border border-white/25 px-7 text-sm font-bold uppercase tracking-[0.1em] transition-colors hover:border-[#d6ff4f] hover:text-[#d6ff4f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d6ff4f]">Get Directions <span aria-hidden="true">↗</span></a>
               </div>
-              <p className="mt-4 text-xs text-white/40">Phone number not provided.</p>
+              <p className="mt-4 text-xs text-white/50">Call us at <a href="tel:+639274730795" className="underline decoration-white/30 underline-offset-4 transition-colors hover:text-[#d6ff4f] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d6ff4f]">0927 473 0795</a>.</p>
             </div>
             <div className="relative mx-auto w-full max-w-lg lg:ml-auto">
               <div aria-hidden="true" className="absolute -right-3 -top-3 size-24 border-r border-t border-[#d6ff4f]/60 sm:-right-5 sm:-top-5 sm:size-32" />
@@ -68,13 +68,13 @@ export function App({ title = 'MotorSync' }: AppProps) {
           <div className="mx-auto grid max-w-7xl gap-8 px-5 py-8 sm:grid-cols-2 sm:px-8 lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:px-12">
             <div><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#d6ff4f]">Good to know</p><p className="mt-2 text-lg font-semibold">Ready for the road?</p></div>
             <div aria-hidden="true" className="hidden h-12 w-px bg-white/15 lg:block" />
-            <div className="sm:text-right"><p className="text-xs font-bold uppercase tracking-[0.16em] text-white/45">Operating hours</p><p className="mt-2 text-sm text-white/75">Hours not provided.</p></div>
+            <div className="sm:text-right"><p className="text-xs font-bold uppercase tracking-[0.16em] text-white/45">Operating hours</p><p className="mt-2 text-sm text-white/75">Hours not provided. Please call <a href="tel:+639274730795" className="underline underline-offset-4 hover:text-[#d6ff4f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d6ff4f]">0927 473 0795</a>.</p></div>
           </div>
         </section>
       </main>
       <footer className="bg-[#0b0d0c]">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1fr_auto] md:items-end lg:px-12">
-          <div><a href="#home" className="inline-flex items-center gap-3 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d6ff4f]"><span aria-hidden="true" className="grid size-9 place-items-center bg-[#d6ff4f] text-xs font-black text-[#101312]">M.</span><span className="font-bold tracking-[0.08em]">{title}</span></a><p className="mt-4 max-w-sm text-sm leading-6 text-white/50">Local motor shop. Phone number and address not provided.</p></div>
+          <div><a href="#home" className="inline-flex items-center gap-3 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d6ff4f]"><span aria-hidden="true" className="grid size-9 place-items-center bg-[#d6ff4f] text-xs font-black text-[#101312]">M.</span><span className="font-bold tracking-[0.08em]">{title}</span></a><p className="mt-4 max-w-sm text-sm leading-6 text-white/50">Local motor shop. <a href="tel:+639274730795" className="transition-colors hover:text-[#d6ff4f] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d6ff4f]">Call 0927 473 0795</a>. Address not provided.</p></div>
           <nav aria-label="Footer quick links" className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-white/55">{navigation.map((item) => <a key={item.href} href={item.href} className="transition-colors hover:text-[#d6ff4f] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d6ff4f]">{item.label}</a>)}</nav>
           <p className="border-t border-white/10 pt-5 text-xs text-white/35 md:col-span-2">© {new Date().getFullYear()} {title}. Ride safe.</p>
         </div>
