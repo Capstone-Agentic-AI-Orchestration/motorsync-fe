@@ -1,6 +1,7 @@
 const navigation = [
   { label: 'Home', href: '#home' },
   { label: 'Services', href: '#services' },
+  { label: 'Parts', href: '#parts' },
   { label: 'About', href: '#about' },
   { label: 'Work', href: '#gallery' },
   { label: 'Contact', href: '#contact' },
@@ -69,6 +70,67 @@ export function App({ title = 'MotorSync' }: AppProps) {
             <div><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#d6ff4f]">Good to know</p><p className="mt-2 text-lg font-semibold">Ready for the road?</p></div>
             <div aria-hidden="true" className="hidden h-12 w-px bg-white/15 lg:block" />
             <div className="sm:text-right"><p className="text-xs font-bold uppercase tracking-[0.16em] text-white/45">Operating hours</p><p className="mt-2 text-sm text-white/75">Hours not provided. Please call <a href="tel:+639274730795" className="underline underline-offset-4 hover:text-[#d6ff4f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d6ff4f]">0927 473 0795</a>.</p></div>
+          </div>
+        </section>
+
+        <section id="services" aria-labelledby="services-title" className="scroll-mt-8 border-b border-white/10">
+          <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:px-12">
+            <div className="mb-10 flex flex-col gap-5 sm:mb-14 sm:flex-row sm:items-end sm:justify-between">
+              <div><p className="text-xs font-bold uppercase tracking-[0.2em] text-[#d6ff4f]">What we do</p><h2 id="services-title" className="mt-3 text-3xl font-black tracking-tight sm:text-5xl">Service for every mile.</h2></div>
+              <p className="max-w-md text-sm leading-6 text-white/55">From routine upkeep to major repairs, talk with the shop about the work your ride needs.</p>
+            </div>
+            <div className="grid gap-px overflow-hidden border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                ['01', 'Tune-ups', 'Routine checks and adjustments to help keep your ride running smoothly.'],
+                ['02', 'Oil changes', 'Fresh oil and regular maintenance for the miles ahead.'],
+                ['03', 'Brakes & tires', 'Brake and tire service to help you ride with confidence.'],
+                ['04', 'Diagnostics', 'Troubleshooting to help identify issues before repair work begins.'],
+                ['05', 'Engine rebuilds', 'Major engine repair for rides that need a deeper level of care.'],
+              ].map(([number, name, description]) => (
+                <article key={number} className="group min-h-48 bg-[#141816] p-6 transition-colors duration-200 hover:bg-[#1b211d] sm:p-8 motion-reduce:transition-none">
+                  <p className="text-xs font-bold tracking-[0.16em] text-[#d6ff4f]/70">{number} <span aria-hidden="true">/</span> SERVICE</p>
+                  <h3 className="mt-8 text-xl font-bold transition-colors group-hover:text-[#d6ff4f] sm:text-2xl">{name}</h3>
+                  <p className="mt-3 max-w-sm text-sm leading-6 text-white/55">{description}</p>
+                </article>
+              ))}
+            </div>
+            <div id="parts" className="mt-16 grid gap-8 border-t border-white/10 pt-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+              <div><p className="text-xs font-bold uppercase tracking-[0.2em] text-[#d6ff4f]">Parts &amp; brands</p><h3 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">The right fit matters.</h3><p className="mt-4 max-w-md text-sm leading-6 text-white/55">Ask us about motorcycle and auto parts, oils, and brand availability for your ride.</p></div>
+              <div className="border border-white/10 bg-[#141816] p-6 sm:p-8">
+                <p className="text-sm font-semibold">Availability varies by vehicle and need.</p>
+                <p className="mt-2 text-sm leading-6 text-white/55">Current inventory and carried brand names were not provided. Call the shop to check what is available.</p>
+                <a href="tel:+639274730795" aria-label="Call MotorSync to ask about parts and brands" className="mt-6 inline-flex min-h-11 items-center rounded-sm border border-white/25 px-4 text-xs font-bold uppercase tracking-[0.12em] transition-colors hover:border-[#d6ff4f] hover:text-[#d6ff4f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d6ff4f]">Ask about availability <span aria-hidden="true" className="ml-3">↗</span></a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="about" aria-labelledby="about-title" className="scroll-mt-8 bg-[#171b19]">
+          <div className="mx-auto grid max-w-7xl gap-10 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20 lg:px-12">
+            <div><p className="text-xs font-bold uppercase tracking-[0.2em] text-[#d6ff4f]">The shop</p><h2 id="about-title" className="mt-3 text-3xl font-black tracking-tight sm:text-5xl">Built around the ride.</h2></div>
+            <div className="max-w-2xl">
+              <p className="text-lg leading-8 text-white/80">MotorSync is a local motor shop focused on dependable service and thoughtful repairs.</p>
+              <p className="mt-5 text-sm leading-7 text-white/55">We want every rider and driver to feel looked after, from routine maintenance to more involved engine work. Details about the shop’s history, mechanic experience, and certifications have not been provided, so we won’t make claims on their behalf.</p>
+              <div className="mt-8 grid gap-3 sm:grid-cols-2">
+                <div className="border-l-2 border-[#d6ff4f] bg-[#101312]/60 px-5 py-4"><p className="font-semibold">Practical care</p><p className="mt-1 text-sm leading-6 text-white/50">Service for everyday upkeep and repair.</p></div>
+                <div className="border-l-2 border-[#d6ff4f] bg-[#101312]/60 px-5 py-4"><p className="font-semibold">Talk it through</p><p className="mt-1 text-sm leading-6 text-white/50">Call to discuss your ride and its needs.</p></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="gallery" aria-labelledby="gallery-title" className="scroll-mt-8 border-t border-white/10">
+          <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:px-12">
+            <div className="mb-8 sm:mb-10"><p className="text-xs font-bold uppercase tracking-[0.2em] text-[#d6ff4f]">In the workshop</p><h2 id="gallery-title" className="mt-3 text-3xl font-black tracking-tight sm:text-5xl">Work speaks for itself.</h2></div>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {[1, 2, 3].map((item) => (
+                <div key={item} className="flex aspect-[4/3] flex-col justify-between border border-dashed border-white/20 bg-[#171b19] p-5 sm:p-6">
+                  <span className="text-xs font-bold uppercase tracking-[0.16em] text-white/40">Gallery photo {item}</span>
+                  <p className="max-w-xs text-sm leading-6 text-white/55">Shop and completed-work photos will appear here when supplied.</p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-5 text-xs leading-5 text-white/40">No shop or repair imagery was available for this build.</p>
           </div>
         </section>
       </main>

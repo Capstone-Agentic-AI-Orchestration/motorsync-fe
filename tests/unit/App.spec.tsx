@@ -37,4 +37,24 @@ describe('MotorSync homepage', () => {
     expect(html).toContain('Address not provided.');
     expect(html).toContain('©');
   });
+
+  it('lists the required services and informational parts section without purchase behavior', () => {
+    const html = renderToString(<App />);
+    for (const service of ['Tune-ups', 'Oil changes', 'Brakes &amp; tires', 'Diagnostics', 'Engine rebuilds']) {
+      expect(html).toContain(service);
+    }
+    expect(html).toContain('id="parts"');
+    expect(html).toContain('Current inventory and carried brand names were not provided.');
+    expect(html).toContain('Ask about availability');
+    expect(html).not.toMatch(/\b(?:add to cart|checkout|buy now|price)\b/i);
+  });
+
+  it('uses only available shop facts and reports missing expertise details and gallery imagery', () => {
+    const html = renderToString(<App />);
+    expect(html).toContain('local motor shop focused on dependable service and thoughtful repairs');
+    expect(html).toContain('mechanic experience, and certifications have not been provided');
+    expect(html).toContain('id="gallery"');
+    expect(html).toContain('No shop or repair imagery was available for this build.');
+    expect(html).toContain('aspect-[4/3]');
+  });
 });
